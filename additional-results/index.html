@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RankGPO — Additional Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f2ec;
+      --bg-alt: #ede9e1;
+      --bg-card: #fbfaf6;
+      --text: #1c1b18;
+      --text-muted: #6b6760;
+      --accent: #b94a1d;
+      --accent-soft: #f3e3d6;
+      --border: #d9d4c8;
+      --border-strong: #2a2926;
+      --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle at 1px 1px, rgba(28,27,24,0.04) 1px, transparent 0);
+      background-size: 22px 22px;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ===== Header ===== */
+    header.page-header {
+      padding: 88px 56px 48px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1.page-title {
+      font-family: var(--serif);
+      font-weight: 350;
+      font-size: clamp(36px, 5.4vw, 64px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-variation-settings: "opsz" 144;
+      margin-bottom: 28px;
+      max-width: 1100px;
+    }
+    .page-title .name {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .page-description {
+      font-family: var(--serif);
+      font-weight: 350;
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--text);
+      max-width: 720px;
+      font-variation-settings: "opsz" 18;
+    }
+    .page-description .muted { color: var(--text-muted); }
+
+    /* ===== Table of Contents ===== */
+    .toc {
+      max-width: 1400px;
+      margin: 16px auto 0;
+      padding: 0 56px;
+    }
+    .toc-frame {
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 32px 0 28px;
+    }
+    .toc-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toc-eyebrow .total {
+      color: var(--accent);
+    }
+
+    .toc-row {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .toc-row:first-of-type { border-top: none; padding-top: 4px; }
+
+    .toc-section-link {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      flex: 1 1 auto;
+      min-width: 260px;
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.15s ease;
+    }
+    .toc-section-link:hover { color: var(--accent); }
+    .toc-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      width: 56px;
+    }
+    .toc-section-link:hover .toc-num { color: var(--accent); }
+    .toc-name {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+      font-variation-settings: "opsz" 36;
+      line-height: 1.2;
+    }
+
+    .toc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .toc-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .toc-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--bg-card);
+    }
+
+    /* ===== Section banner (level 1) ===== */
+    .section-banner {
+      max-width: 1400px;
+      margin: 96px auto 0;
+      padding: 0 56px;
+    }
+    .banner-frame {
+      border-top: 2px solid var(--border-strong);
+      padding-top: 36px;
+    }
+    .banner-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .banner-meta::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--accent);
+    }
+    .banner-title {
+      font-family: var(--serif);
+      font-weight: 350;
+      font-size: clamp(36px, 4.2vw, 52px);
+      letter-spacing: -0.02em;
+      font-variation-settings: "opsz" 96;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+    .banner-desc {
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 680px;
+      font-variation-settings: "opsz" 14;
+      font-weight: 350;
+    }
+
+    /* ===== Reward header (level 2) ===== */
+    .reward-header {
+      max-width: 1400px;
+      margin: 56px auto 28px;
+      padding: 0 56px;
+    }
+    .reward-frame {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .reward-stripe {
+      width: 4px;
+      height: 36px;
+      background: var(--accent);
+      flex-shrink: 0;
+      border-radius: 2px;
+    }
+    .reward-text {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .reward-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .reward-name {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 28px;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      font-variation-settings: "opsz" 48;
+    }
+    .reward-count {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ===== Comparison cards ===== */
+    .cards-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 56px;
+    }
+    .comparison-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      transition: border-color 0.2s ease;
+    }
+    .comparison-card:hover { border-color: var(--text-muted); }
+
+    .comparison-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    .comparison-meta .index-num {
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .comparison-meta .dot {
+      width: 3px; height: 3px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .comparison-meta .category-tag {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .prompt {
+      margin-bottom: 24px;
+      padding-left: 16px;
+      border-left: 2px solid var(--accent-soft);
+    }
+    .prompt-text {
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      font-variation-settings: "opsz" 14;
+      font-weight: 350;
+    }
+    .prompt-text.collapsed {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .prompt-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 10px;
+      padding: 0;
+      font-weight: 500;
+    }
+    .prompt-toggle:hover { text-decoration: underline; }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .video-grid.pair {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .video-cell {
+      display: flex;
+      flex-direction: column;
+    }
+    .video-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 500;
+    }
+    .video-label .marker {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .video-cell.ours .video-label { color: var(--accent); }
+    .video-cell.ours .video-label .marker { background: var(--accent); }
+
+    video {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: block;
+    }
+    .video-cell.ours video { border-color: var(--accent-soft); }
+
+    .video-missing {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-alt);
+      border: 1px dashed var(--border);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* ===== Floating "back to top" ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 48px;
+      height: 48px;
+      background: var(--border-strong);
+      color: var(--bg);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-family: var(--serif);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(28,27,24,0.18);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.18s ease;
+      z-index: 30;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .back-to-top:hover {
+      background: var(--accent);
+    }
+
+    /* ===== Errors ===== */
+    .error {
+      max-width: 1400px;
+      margin: 32px auto;
+      padding: 20px 24px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+      border-radius: 2px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      max-width: 1400px;
+      margin: 96px auto 0;
+      padding: 32px 56px 56px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .video-grid, .video-grid.pair { grid-template-columns: 1fr; }
+      header.page-header { padding: 56px 28px 32px; }
+      .toc { padding: 0 28px; }
+      .section-banner { padding: 0 28px; margin-top: 64px; }
+      .reward-header { padding: 0 28px; margin-top: 40px; }
+      .cards-wrap { padding: 0 28px; }
+      footer { padding: 24px 28px 40px; }
+      .comparison-card { padding: 22px; }
+      .toc-chips { margin-left: 0; width: 100%; }
+      .reward-name { font-size: 24px; }
+      .back-to-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
+    }
+  
+:root {--bg:#fff;--bg-alt:#f5f5f5;--bg-card:#fff;--text:#363636;--text-muted:#666;--accent:#2879b9;--accent-soft:#eef5fb;--border:#dedede;--border-strong:#b5b5b5;--serif:'Noto Sans',Arial,sans-serif;--sans:'Noto Sans',Arial,sans-serif;--mono:'Noto Sans',Arial,sans-serif;}
+body::before{display:none} h1.page-title{font-weight:600;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;max-width:1000px;margin:18px auto;text-align:center}.page-title .name{font-style:normal;font-weight:700;color:#363636}.page-description{margin:auto;text-align:center;font-size:16px;font-weight:400}.eyebrow{justify-content:center;margin-top:22px;margin-bottom:12px}.eyebrow::before{display:none}.home-link{color:#2879b9;text-decoration:none}header.page-header{padding-top:35px;padding-bottom:25px}.banner-title,.reward-name{font-weight:600}.prompt-text{font-style:normal}.video-cell.ours video{outline:2px solid #41946b;outline-offset:-2px}.video-cell.ours .video-label{color:#26754d}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="home-link" href="../index.html">← Project Page</a><div class="eyebrow">Additional Results</div>
+      <h1 class="page-title"><span class="name">RankGPO:</span> Efficient Reward Alignment for Video Flow Models via Listwise Ranking</h1>
+      <p class="page-description">
+        Side-by-side video comparisons across reward configurations.
+        <span class="muted">Each row shows the same prompt rendered by competing methods. Videos autoplay as you scroll.</span>
+      </p>
+    </header>
+  </div>
+
+  <nav class="toc" aria-label="Table of contents" id="tocAnchor">
+    <div class="toc-frame">
+      <div class="toc-eyebrow">
+        <span>Table of Contents</span>
+        
+      </div>
+      <div id="tocBody"></div>
+    </div>
+  </nav>
+
+  <div id="content"></div>
+
+  <div class="container">
+    <footer>
+      <span>RankGPO — Additional Results</span>
+      
+    </footer>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <!-- Embedded video manifest (key.json contents). Avoids fetch() so the page works via file:// -->
+  <script type="application/json" id="keyData">{
+  "additional_comparisons/HPS/base_00046__Diversity_line00010__aHPS.mp4": "In a distant mountain range shrouded in mist, there is a legendary red dragon known for hatching golden eggs that bring immense wealth and fortune to the world. A young adventurer named Leon, driven by curiosity and a sense of destiny, sets out to find this mythical creature. The journey is fraught with peril, as Leon encounters treacherous terrain, fierce beasts, and cunning traps. With unwavering determination, he finally reaches the dragon’s lair, a majestic cave adorned with stalactites and glowing crystals. After a tense confrontation, Leon manages to steal the golden egg. However, upon returning to his kingdom, he discovers that his actions have caused chaos and unrest among the people. Realizing the error of his ways, Leon decides to return the egg and uses his wit and leadership to restore peace and order to the kingdom. The scene captures Leon’s journey from a determined adventurer to a wise leader, with sweeping landscapes, dramatic action sequences, and intimate moments of reflection.",
+  "additional_comparisons/HPS/base_00112__Instance_Preservation_line00030__aHPS.mp4": "A sleek sports car zips along a winding mountain road, the trees rushing by in a blur. The car's engine roars as it navigates tight turns and steep drops, the driver leaning forward intently, gripping the steering wheel tightly. The road winds through lush green forests, with towering trees and dense undergrowth on either side. In the distance, mist rises from the valleys, creating a serene yet exhilarating atmosphere. The camera follows the car from a low-angle shot, capturing the speed and excitement of the journey. The background is a mix of vibrant greens and blues, with occasional glimpses of the sky peeking through the canopy. High-definition, dynamic shot with natural motion and a sense of adventure.",
+  "additional_comparisons/HPS/base_00148__Motion_Order_Understanding_line00002__aHPS.mp4": "A golden retriever puppy is energetically playing with a colorful ball on a cozy living room carpet. The puppy chases the ball, bounces playfully, and then suddenly decides to lie down on the soft, plush carpet, wagging its tail contentedly. The background shows a warm, well-lit room with a few scattered toys and a bookshelf in the corner. The carpet is a rich, earthy brown color. The scene transitions smoothly from the puppy's lively activity to its relaxed pose. Close-up to medium shot, with slight dolly-in movement as the puppy transitions from play to rest.",
+  "additional_comparisons/HPS/dancegrpo_00046__Diversity_line00010__aHPS.mp4": "In a distant mountain range shrouded in mist, there is a legendary red dragon known for hatching golden eggs that bring immense wealth and fortune to the world. A young adventurer named Leon, driven by curiosity and a sense of destiny, sets out to find this mythical creature. The journey is fraught with peril, as Leon encounters treacherous terrain, fierce beasts, and cunning traps. With unwavering determination, he finally reaches the dragon’s lair, a majestic cave adorned with stalactites and glowing crystals. After a tense confrontation, Leon manages to steal the golden egg. However, upon returning to his kingdom, he discovers that his actions have caused chaos and unrest among the people. Realizing the error of his ways, Leon decides to return the egg and uses his wit and leadership to restore peace and order to the kingdom. The scene captures Leon’s journey from a determined adventurer to a wise leader, with sweeping landscapes, dramatic action sequences, and intimate moments of reflection.",
+  "additional_comparisons/HPS/dancegrpo_00112__Instance_Preservation_line00030__aHPS.mp4": "A sleek sports car zips along a winding mountain road, the trees rushing by in a blur. The car's engine roars as it navigates tight turns and steep drops, the driver leaning forward intently, gripping the steering wheel tightly. The road winds through lush green forests, with towering trees and dense undergrowth on either side. In the distance, mist rises from the valleys, creating a serene yet exhilarating atmosphere. The camera follows the car from a low-angle shot, capturing the speed and excitement of the journey. The background is a mix of vibrant greens and blues, with occasional glimpses of the sky peeking through the canopy. High-definition, dynamic shot with natural motion and a sense of adventure.",
+  "additional_comparisons/HPS/dancegrpo_00148__Motion_Order_Understanding_line00002__aHPS.mp4": "A golden retriever puppy is energetically playing with a colorful ball on a cozy living room carpet. The puppy chases the ball, bounces playfully, and then suddenly decides to lie down on the soft, plush carpet, wagging its tail contentedly. The background shows a warm, well-lit room with a few scattered toys and a bookshelf in the corner. The carpet is a rich, earthy brown color. The scene transitions smoothly from the puppy's lively activity to its relaxed pose. Close-up to medium shot, with slight dolly-in movement as the puppy transitions from play to rest.",
+  "additional_comparisons/HPS/ours_00046__Diversity_line00010__aHPS.mp4": "In a distant mountain range shrouded in mist, there is a legendary red dragon known for hatching golden eggs that bring immense wealth and fortune to the world. A young adventurer named Leon, driven by curiosity and a sense of destiny, sets out to find this mythical creature. The journey is fraught with peril, as Leon encounters treacherous terrain, fierce beasts, and cunning traps. With unwavering determination, he finally reaches the dragon’s lair, a majestic cave adorned with stalactites and glowing crystals. After a tense confrontation, Leon manages to steal the golden egg. However, upon returning to his kingdom, he discovers that his actions have caused chaos and unrest among the people. Realizing the error of his ways, Leon decides to return the egg and uses his wit and leadership to restore peace and order to the kingdom. The scene captures Leon’s journey from a determined adventurer to a wise leader, with sweeping landscapes, dramatic action sequences, and intimate moments of reflection.",
+  "additional_comparisons/HPS/ours_00112__Instance_Preservation_line00030__aHPS.mp4": "A sleek sports car zips along a winding mountain road, the trees rushing by in a blur. The car's engine roars as it navigates tight turns and steep drops, the driver leaning forward intently, gripping the steering wheel tightly. The road winds through lush green forests, with towering trees and dense undergrowth on either side. In the distance, mist rises from the valleys, creating a serene yet exhilarating atmosphere. The camera follows the car from a low-angle shot, capturing the speed and excitement of the journey. The background is a mix of vibrant greens and blues, with occasional glimpses of the sky peeking through the canopy. High-definition, dynamic shot with natural motion and a sense of adventure.",
+  "additional_comparisons/HPS/ours_00148__Motion_Order_Understanding_line00002__aHPS.mp4": "A golden retriever puppy is energetically playing with a colorful ball on a cozy living room carpet. The puppy chases the ball, bounces playfully, and then suddenly decides to lie down on the soft, plush carpet, wagging its tail contentedly. The background shows a warm, well-lit room with a few scattered toys and a bookshelf in the corner. The carpet is a rich, earthy brown color. The scene transitions smoothly from the puppy's lively activity to its relaxed pose. Close-up to medium shot, with slight dolly-in movement as the puppy transitions from play to rest.",
+  "additional_comparisons/MQ/base_00003__Camera_Motion_line00095__aMQ.mp4": "A close-up shot of a sleek black laptop with a large screen, placed on a wooden desk. The camera pans left slowly, revealing a person typing on the keyboard. The room is moderately lit with soft ambient lighting, creating a warm and cozy atmosphere. The background shows some open books and a few scattered papers, hinting at a study environment. The laptop's screen displays a document with text, and the user occasionally glances up, looking thoughtful. The pan movement smoothly transitions from the laptop to the person's face, capturing their focused expression.",
+  "additional_comparisons/MQ/base_00011__Complex_Landscape_line00029__aMQ.mp4": "The camera begins on a dimly lit street, where streetlights cast a faint glow, and the air is filled with the muted reflections of neon lights. The buildings on either side are weathered, with stained walls and shattered windows, their facades barely standing against the elements. The camera moves forward into a narrow alley, where the darkness at the end feels overwhelming, with broken signs and yellowed wallpaper, as if remnants of another time. The street is empty, with only the occasional wind blowing paper and leaves, creating a rustling sound that echoes through the deserted space. As the camera moves deeper, the air grows heavier, and faint details appear in the shadows: old wires hanging from the walls and rusted doorframes swaying slightly, adding an eerie motion to the scene. Finally, the camera pulls back, showing the entire street enveloped in stillness, with the flickering neon lights almost mocking the emptiness and desolation, casting long shadows that dance across the cracked pavement.",
+  "additional_comparisons/MQ/base_00067__Dynamic_Spatial_Relationship_line00019__aMQ.mp4": "A playful black cat is crouching under a wooden dining table, its ears perked and eyes fixed intently on something interesting. Suddenly, the cat springs up and dashes swiftly towards the back of the table, its tail swishing behind it. The background shows a cozy living room with soft lighting, a few scattered books, and a vase of flowers. The scene transitions smoothly from a low-angle shot of the cat under the table to a medium shot of the cat running across the tabletop. The camera follows the cat's movement, capturing its agile leaps and playful demeanor. The overall style is vibrant and lively, with a warm color palette and natural lighting.",
+  "additional_comparisons/MQ/dancegrpo_00003__Camera_Motion_line00095__aMQ.mp4": "A close-up shot of a sleek black laptop with a large screen, placed on a wooden desk. The camera pans left slowly, revealing a person typing on the keyboard. The room is moderately lit with soft ambient lighting, creating a warm and cozy atmosphere. The background shows some open books and a few scattered papers, hinting at a study environment. The laptop's screen displays a document with text, and the user occasionally glances up, looking thoughtful. The pan movement smoothly transitions from the laptop to the person's face, capturing their focused expression.",
+  "additional_comparisons/MQ/dancegrpo_00011__Complex_Landscape_line00029__aMQ.mp4": "The camera begins on a dimly lit street, where streetlights cast a faint glow, and the air is filled with the muted reflections of neon lights. The buildings on either side are weathered, with stained walls and shattered windows, their facades barely standing against the elements. The camera moves forward into a narrow alley, where the darkness at the end feels overwhelming, with broken signs and yellowed wallpaper, as if remnants of another time. The street is empty, with only the occasional wind blowing paper and leaves, creating a rustling sound that echoes through the deserted space. As the camera moves deeper, the air grows heavier, and faint details appear in the shadows: old wires hanging from the walls and rusted doorframes swaying slightly, adding an eerie motion to the scene. Finally, the camera pulls back, showing the entire street enveloped in stillness, with the flickering neon lights almost mocking the emptiness and desolation, casting long shadows that dance across the cracked pavement.",
+  "additional_comparisons/MQ/dancegrpo_00067__Dynamic_Spatial_Relationship_line00019__aMQ.mp4": "A playful black cat is crouching under a wooden dining table, its ears perked and eyes fixed intently on something interesting. Suddenly, the cat springs up and dashes swiftly towards the back of the table, its tail swishing behind it. The background shows a cozy living room with soft lighting, a few scattered books, and a vase of flowers. The scene transitions smoothly from a low-angle shot of the cat under the table to a medium shot of the cat running across the tabletop. The camera follows the cat's movement, capturing its agile leaps and playful demeanor. The overall style is vibrant and lively, with a warm color palette and natural lighting.",
+  "additional_comparisons/MQ/ours_00003__Camera_Motion_line00095__aMQ.mp4": "A close-up shot of a sleek black laptop with a large screen, placed on a wooden desk. The camera pans left slowly, revealing a person typing on the keyboard. The room is moderately lit with soft ambient lighting, creating a warm and cozy atmosphere. The background shows some open books and a few scattered papers, hinting at a study environment. The laptop's screen displays a document with text, and the user occasionally glances up, looking thoughtful. The pan movement smoothly transitions from the laptop to the person's face, capturing their focused expression.",
+  "additional_comparisons/MQ/ours_00011__Complex_Landscape_line00029__aMQ.mp4": "The camera begins on a dimly lit street, where streetlights cast a faint glow, and the air is filled with the muted reflections of neon lights. The buildings on either side are weathered, with stained walls and shattered windows, their facades barely standing against the elements. The camera moves forward into a narrow alley, where the darkness at the end feels overwhelming, with broken signs and yellowed wallpaper, as if remnants of another time. The street is empty, with only the occasional wind blowing paper and leaves, creating a rustling sound that echoes through the deserted space. As the camera moves deeper, the air grows heavier, and faint details appear in the shadows: old wires hanging from the walls and rusted doorframes swaying slightly, adding an eerie motion to the scene. Finally, the camera pulls back, showing the entire street enveloped in stillness, with the flickering neon lights almost mocking the emptiness and desolation, casting long shadows that dance across the cracked pavement.",
+  "additional_comparisons/MQ/ours_00067__Dynamic_Spatial_Relationship_line00019__aMQ.mp4": "A playful black cat is crouching under a wooden dining table, its ears perked and eyes fixed intently on something interesting. Suddenly, the cat springs up and dashes swiftly towards the back of the table, its tail swishing behind it. The background shows a cozy living room with soft lighting, a few scattered books, and a vase of flowers. The scene transitions smoothly from a low-angle shot of the cat under the table to a medium shot of the cat running across the tabletop. The camera follows the cat's movement, capturing its agile leaps and playful demeanor. The overall style is vibrant and lively, with a warm color palette and natural lighting.",
+  "additional_comparisons/TA/base_00008__Simple_Visual_line00009__aTA.mp4": "Shaky found-footage video in a dark forest at night, lit only by a flickering flashlight. Heavy breathing and distant growls as something moves between the trees. Brief glimpses of a tall, distorted humanoid monster with glowing eyes. The camera stumbles, static glitches, and the creature suddenly appears close before lunging at the lens, cutting to static.",
+  "additional_comparisons/TA/base_00009__Simple_Visual_line00010__aTA.mp4": "Pink cherry blossom petals falling slowly in a gentle breeze. Soft pastel background, shallow depth of field, and elegant slow motion.",
+  "additional_comparisons/TA/base_00068__Dynamic_Spatial_Relationship_line00065__aTA.mp4": "A majestic African elephant is positioned on the right side of a sleek, modern SUV in a lush, tropical forest setting. As the elephant takes a few deliberate steps, it slowly moves towards the back of the car. The elephant has a smooth gray coat and large, expressive eyes, with its trunk held slightly forward as it walks. The background features dense foliage, sunlight filtering through the trees, and a gentle breeze rustling the leaves. The camera follows the elephant’s movement, starting from a medium shot of the elephant and the car, then transitioning to a close-up of the elephant’s face as it reaches the rear of the vehicle. The scene is captured in a documentary-style, high-definition video with natural lighting and vibrant colors.",
+  "additional_comparisons/TA/dancegrpo_00008__Simple_Visual_line00009__aTA.mp4": "Shaky found-footage video in a dark forest at night, lit only by a flickering flashlight. Heavy breathing and distant growls as something moves between the trees. Brief glimpses of a tall, distorted humanoid monster with glowing eyes. The camera stumbles, static glitches, and the creature suddenly appears close before lunging at the lens, cutting to static.",
+  "additional_comparisons/TA/dancegrpo_00009__Simple_Visual_line00010__aTA.mp4": "Pink cherry blossom petals falling slowly in a gentle breeze. Soft pastel background, shallow depth of field, and elegant slow motion.",
+  "additional_comparisons/TA/dancegrpo_00068__Dynamic_Spatial_Relationship_line00065__aTA.mp4": "A majestic African elephant is positioned on the right side of a sleek, modern SUV in a lush, tropical forest setting. As the elephant takes a few deliberate steps, it slowly moves towards the back of the car. The elephant has a smooth gray coat and large, expressive eyes, with its trunk held slightly forward as it walks. The background features dense foliage, sunlight filtering through the trees, and a gentle breeze rustling the leaves. The camera follows the elephant’s movement, starting from a medium shot of the elephant and the car, then transitioning to a close-up of the elephant’s face as it reaches the rear of the vehicle. The scene is captured in a documentary-style, high-definition video with natural lighting and vibrant colors.",
+  "additional_comparisons/TA/ours_00008__Simple_Visual_line00009__aTA.mp4": "Shaky found-footage video in a dark forest at night, lit only by a flickering flashlight. Heavy breathing and distant growls as something moves between the trees. Brief glimpses of a tall, distorted humanoid monster with glowing eyes. The camera stumbles, static glitches, and the creature suddenly appears close before lunging at the lens, cutting to static.",
+  "additional_comparisons/TA/ours_00009__Simple_Visual_line00010__aTA.mp4": "Pink cherry blossom petals falling slowly in a gentle breeze. Soft pastel background, shallow depth of field, and elegant slow motion.",
+  "additional_comparisons/TA/ours_00068__Dynamic_Spatial_Relationship_line00065__aTA.mp4": "A majestic African elephant is positioned on the right side of a sleek, modern SUV in a lush, tropical forest setting. As the elephant takes a few deliberate steps, it slowly moves towards the back of the car. The elephant has a smooth gray coat and large, expressive eyes, with its trunk held slightly forward as it walks. The background features dense foliage, sunlight filtering through the trees, and a gentle breeze rustling the leaves. The camera follows the elephant’s movement, starting from a medium shot of the elephant and the car, then transitioning to a close-up of the elephant’s face as it reaches the rear of the vehicle. The scene is captured in a documentary-style, high-definition video with natural lighting and vibrant colors.",
+  "additional_comparisons/VQ/base_00005__Simple_Visual_line00006__aVQ.mp4": "A handheld, realistic vlog-style shot of a trendy Asian woman walking along a paved path in a vibrant city park. She is wearing a casual denim jacket and headphones, smiling slightly as she looks around. Modern skyscrapers are visible in the distance beyond the green trees. The lighting is bright, clear midday sun with natural colors.",
+  "additional_comparisons/VQ/base_00007__Simple_Visual_line00008__aVQ.mp4": "A narrow city alley at night after rain, with neon signs reflecting in puddles. Light steam rises from the street as the camera moves slowly forward.",
+  "additional_comparisons/VQ/base_00053__Dynamic_Attribute_line00006__aVQ.mp4": "A sleek sports car, initially white but gradually transforming into a radiant golden hue, moves gracefully down a winding road at sunset. The car's exterior is polished to a mirror finish, reflecting the warm golden light of the setting sun. The vehicle's body is muscular and aerodynamic, with sharp lines and sleek curves. The headlights, taillights, and wheels are all in a striking golden tone, adding to the car's luxurious appearance. The road is lined with tall trees and wildflowers, creating a picturesque backdrop. The camera follows the car as it accelerates, capturing the dynamic motion and the changing colors. The scene transitions smoothly from day to night, with the golden car illuminated by the fading daylight and the emerging twilight. The video showcases the car's elegant and powerful presence, with natural camera movements such as panning and zooming to highlight the transformation and the surroundings.",
+  "additional_comparisons/VQ/dancegrpo_00005__Simple_Visual_line00006__aVQ.mp4": "A handheld, realistic vlog-style shot of a trendy Asian woman walking along a paved path in a vibrant city park. She is wearing a casual denim jacket and headphones, smiling slightly as she looks around. Modern skyscrapers are visible in the distance beyond the green trees. The lighting is bright, clear midday sun with natural colors.",
+  "additional_comparisons/VQ/dancegrpo_00007__Simple_Visual_line00008__aVQ.mp4": "A narrow city alley at night after rain, with neon signs reflecting in puddles. Light steam rises from the street as the camera moves slowly forward.",
+  "additional_comparisons/VQ/dancegrpo_00053__Dynamic_Attribute_line00006__aVQ.mp4": "A sleek sports car, initially white but gradually transforming into a radiant golden hue, moves gracefully down a winding road at sunset. The car's exterior is polished to a mirror finish, reflecting the warm golden light of the setting sun. The vehicle's body is muscular and aerodynamic, with sharp lines and sleek curves. The headlights, taillights, and wheels are all in a striking golden tone, adding to the car's luxurious appearance. The road is lined with tall trees and wildflowers, creating a picturesque backdrop. The camera follows the car as it accelerates, capturing the dynamic motion and the changing colors. The scene transitions smoothly from day to night, with the golden car illuminated by the fading daylight and the emerging twilight. The video showcases the car's elegant and powerful presence, with natural camera movements such as panning and zooming to highlight the transformation and the surroundings.",
+  "additional_comparisons/VQ/ours_00005__Simple_Visual_line00006__aVQ.mp4": "A handheld, realistic vlog-style shot of a trendy Asian woman walking along a paved path in a vibrant city park. She is wearing a casual denim jacket and headphones, smiling slightly as she looks around. Modern skyscrapers are visible in the distance beyond the green trees. The lighting is bright, clear midday sun with natural colors.",
+  "additional_comparisons/VQ/ours_00007__Simple_Visual_line00008__aVQ.mp4": "A narrow city alley at night after rain, with neon signs reflecting in puddles. Light steam rises from the street as the camera moves slowly forward.",
+  "additional_comparisons/VQ/ours_00053__Dynamic_Attribute_line00006__aVQ.mp4": "A sleek sports car, initially white but gradually transforming into a radiant golden hue, moves gracefully down a winding road at sunset. The car's exterior is polished to a mirror finish, reflecting the warm golden light of the setting sun. The vehicle's body is muscular and aerodynamic, with sharp lines and sleek curves. The headlights, taillights, and wheels are all in a striking golden tone, adding to the car's luxurious appearance. The road is lined with tall trees and wildflowers, creating a picturesque backdrop. The camera follows the car as it accelerates, capturing the dynamic motion and the changing colors. The scene transitions smoothly from day to night, with the golden car illuminated by the fading daylight and the emerging twilight. The video showcases the car's elegant and powerful presence, with natural camera movements such as panning and zooming to highlight the transformation and the surroundings.",
+  "additional_comparisons/VQMQTA/base_00003__Camera_Motion_line00095__aVQMQTA.mp4": "A close-up shot of a sleek black laptop with a large screen, placed on a wooden desk. The camera pans left slowly, revealing a person typing on the keyboard. The room is moderately lit with soft ambient lighting, creating a warm and cozy atmosphere. The background shows some open books and a few scattered papers, hinting at a study environment. The laptop's screen displays a document with text, and the user occasionally glances up, looking thoughtful. The pan movement smoothly transitions from the laptop to the person's face, capturing their focused expression.",
+  "additional_comparisons/VQMQTA/base_00008__Simple_Visual_line00009__aVQMQTA.mp4": "Shaky found-footage video in a dark forest at night, lit only by a flickering flashlight. Heavy breathing and distant growls as something moves between the trees. Brief glimpses of a tall, distorted humanoid monster with glowing eyes. The camera stumbles, static glitches, and the creature suddenly appears close before lunging at the lens, cutting to static.",
+  "additional_comparisons/VQMQTA/base_00026__Complex_Plot_line00046__aVQMQTA.mp4": "In an ancient tomb deep in the mountains, Captain Old Li and his team of tomb raiders discovered a massive dragon bone structure. Legend had it that the skeleton belonged to an ancient dragon god. As Captain Old Li led his team inside, the atmosphere was tense and filled with anticipation. When they attempted to remove a part of the bones, a strange echo reverberated through the tomb, and deadly traps began to activate. The passage became increasingly complex, with each step forward bringing new, deadly dangers. The walls started to shift, and the air grew colder. Eventually, Old Li discovered that the dragon bones were not mere remains but a powerful seal, once used to imprison an evil force. Despite the danger, they hesitated for only a moment before deciding to leave, but it was already too late. The traps continued to activate, and the ancient seals began to weaken. The team frantically tried to escape, their movements quick and urgent as they navigated the treacherous passageways, aware that the release of the evil force could spell doom for all.",
+  "additional_comparisons/VQMQTA/dancegrpo_00003__Camera_Motion_line00095__aVQMQTA.mp4": "A close-up shot of a sleek black laptop with a large screen, placed on a wooden desk. The camera pans left slowly, revealing a person typing on the keyboard. The room is moderately lit with soft ambient lighting, creating a warm and cozy atmosphere. The background shows some open books and a few scattered papers, hinting at a study environment. The laptop's screen displays a document with text, and the user occasionally glances up, looking thoughtful. The pan movement smoothly transitions from the laptop to the person's face, capturing their focused expression.",
+  "additional_comparisons/VQMQTA/dancegrpo_00008__Simple_Visual_line00009__aVQMQTA.mp4": "Shaky found-footage video in a dark forest at night, lit only by a flickering flashlight. Heavy breathing and distant growls as something moves between the trees. Brief glimpses of a tall, distorted humanoid monster with glowing eyes. The camera stumbles, static glitches, and the creature suddenly appears close before lunging at the lens, cutting to static.",
+  "additional_comparisons/VQMQTA/dancegrpo_00026__Complex_Plot_line00046__aVQMQTA.mp4": "In an ancient tomb deep in the mountains, Captain Old Li and his team of tomb raiders discovered a massive dragon bone structure. Legend had it that the skeleton belonged to an ancient dragon god. As Captain Old Li led his team inside, the atmosphere was tense and filled with anticipation. When they attempted to remove a part of the bones, a strange echo reverberated through the tomb, and deadly traps began to activate. The passage became increasingly complex, with each step forward bringing new, deadly dangers. The walls started to shift, and the air grew colder. Eventually, Old Li discovered that the dragon bones were not mere remains but a powerful seal, once used to imprison an evil force. Despite the danger, they hesitated for only a moment before deciding to leave, but it was already too late. The traps continued to activate, and the ancient seals began to weaken. The team frantically tried to escape, their movements quick and urgent as they navigated the treacherous passageways, aware that the release of the evil force could spell doom for all.",
+  "additional_comparisons/VQMQTA/ours_00003__Camera_Motion_line00095__aVQMQTA.mp4": "A close-up shot of a sleek black laptop with a large screen, placed on a wooden desk. The camera pans left slowly, revealing a person typing on the keyboard. The room is moderately lit with soft ambient lighting, creating a warm and cozy atmosphere. The background shows some open books and a few scattered papers, hinting at a study environment. The laptop's screen displays a document with text, and the user occasionally glances up, looking thoughtful. The pan movement smoothly transitions from the laptop to the person's face, capturing their focused expression.",
+  "additional_comparisons/VQMQTA/ours_00008__Simple_Visual_line00009__aVQMQTA.mp4": "Shaky found-footage video in a dark forest at night, lit only by a flickering flashlight. Heavy breathing and distant growls as something moves between the trees. Brief glimpses of a tall, distorted humanoid monster with glowing eyes. The camera stumbles, static glitches, and the creature suddenly appears close before lunging at the lens, cutting to static.",
+  "additional_comparisons/VQMQTA/ours_00026__Complex_Plot_line00046__aVQMQTA.mp4": "In an ancient tomb deep in the mountains, Captain Old Li and his team of tomb raiders discovered a massive dragon bone structure. Legend had it that the skeleton belonged to an ancient dragon god. As Captain Old Li led his team inside, the atmosphere was tense and filled with anticipation. When they attempted to remove a part of the bones, a strange echo reverberated through the tomb, and deadly traps began to activate. The passage became increasingly complex, with each step forward bringing new, deadly dangers. The walls started to shift, and the air grew colder. Eventually, Old Li discovered that the dragon bones were not mere remains but a powerful seal, once used to imprison an evil force. Despite the danger, they hesitated for only a moment before deciding to leave, but it was already too late. The traps continued to activate, and the ancient seals began to weaken. The team frantically tried to escape, their movements quick and urgent as they navigated the treacherous passageways, aware that the release of the evil force could spell doom for all.",
+  "main_comparison/HPS/base_00018__Complex_Landscape_line00027__mHPS.mp4": "The camera begins at a distance, capturing an abandoned city under a cold, moonless night sky. Empty streets stretch endlessly, with shattered glass windows in the high-rise buildings reflecting the flickering neon lights below. Dust and discarded advertisements swirl in the wind, adding to the desolate atmosphere. The neon lights cast eerie, cold glows, highlighting the emptiness of the night. The camera slowly moves downward, revealing the vacant streets where puddles mirror the neon lights, creating a desolate and haunting scene. The wet pavement further emphasizes the desolation. Next, the camera ventures into a dimly lit alley, where broken store signs and walls covered in graffiti and grime add to the sense of decay. The camera continues to move forward, capturing the faint creaking of an advertisement board swaying in the wind. As the camera shifts toward the horizon, a massive abandoned skyscraper looms, its once-glorious facade now faded and worn, with dim blue light leaking from the broken elevator windows. Finally, the camera pulls back, showing the entire city in the dark of night, lifeless and abandoned, as if time has stopped here. The scene is captured in a gritty, documentary-style photography, emphasizing the desolation and decay of the city.",
+  "main_comparison/HPS/base_00022__Complex_Plot_line00039__mHPS.mp4": "In a mystical world where the Violet Flower glowed mysteriously under the moonlight, it was said to heal any ailment. Determined to save his ill mother, a young man named Oscar embarked on a perilous journey. He crossed vast, rolling grasslands filled with wildflowers and ventured deep into towering mountains, where he discovered a hidden fairy village shrouded in mist. Inside the village, he met the fairies, who revealed that the violet was not just a flower but a rare and mystical plant that could only be found by those with pure hearts. After enduring several trials of wisdom and courage, Oscar finally discovered the glowing violet. With the flower in hand, he returned home, where he used its healing power to cure his mother. This experience taught him the true value of life and the importance of cherishing every moment. The scene captures the enchanting beauty of the night, with the glowing violet flower set against a backdrop of starry skies and ethereal fairy lights. Oscar’s journey is depicted through a mix of wide shots of the landscape and close-ups of his determined face, with smooth camera movements that convey the emotional depth of his quest.",
+  "main_comparison/HPS/dancegrpo_00018__Complex_Landscape_line00027__mHPS.mp4": "The camera begins at a distance, capturing an abandoned city under a cold, moonless night sky. Empty streets stretch endlessly, with shattered glass windows in the high-rise buildings reflecting the flickering neon lights below. Dust and discarded advertisements swirl in the wind, adding to the desolate atmosphere. The neon lights cast eerie, cold glows, highlighting the emptiness of the night. The camera slowly moves downward, revealing the vacant streets where puddles mirror the neon lights, creating a desolate and haunting scene. The wet pavement further emphasizes the desolation. Next, the camera ventures into a dimly lit alley, where broken store signs and walls covered in graffiti and grime add to the sense of decay. The camera continues to move forward, capturing the faint creaking of an advertisement board swaying in the wind. As the camera shifts toward the horizon, a massive abandoned skyscraper looms, its once-glorious facade now faded and worn, with dim blue light leaking from the broken elevator windows. Finally, the camera pulls back, showing the entire city in the dark of night, lifeless and abandoned, as if time has stopped here. The scene is captured in a gritty, documentary-style photography, emphasizing the desolation and decay of the city.",
+  "main_comparison/HPS/dancegrpo_00022__Complex_Plot_line00039__mHPS.mp4": "In a mystical world where the Violet Flower glowed mysteriously under the moonlight, it was said to heal any ailment. Determined to save his ill mother, a young man named Oscar embarked on a perilous journey. He crossed vast, rolling grasslands filled with wildflowers and ventured deep into towering mountains, where he discovered a hidden fairy village shrouded in mist. Inside the village, he met the fairies, who revealed that the violet was not just a flower but a rare and mystical plant that could only be found by those with pure hearts. After enduring several trials of wisdom and courage, Oscar finally discovered the glowing violet. With the flower in hand, he returned home, where he used its healing power to cure his mother. This experience taught him the true value of life and the importance of cherishing every moment. The scene captures the enchanting beauty of the night, with the glowing violet flower set against a backdrop of starry skies and ethereal fairy lights. Oscar’s journey is depicted through a mix of wide shots of the landscape and close-ups of his determined face, with smooth camera movements that convey the emotional depth of his quest.",
+  "main_comparison/HPS/ours_00018__Complex_Landscape_line00027__mHPS.mp4": "The camera begins at a distance, capturing an abandoned city under a cold, moonless night sky. Empty streets stretch endlessly, with shattered glass windows in the high-rise buildings reflecting the flickering neon lights below. Dust and discarded advertisements swirl in the wind, adding to the desolate atmosphere. The neon lights cast eerie, cold glows, highlighting the emptiness of the night. The camera slowly moves downward, revealing the vacant streets where puddles mirror the neon lights, creating a desolate and haunting scene. The wet pavement further emphasizes the desolation. Next, the camera ventures into a dimly lit alley, where broken store signs and walls covered in graffiti and grime add to the sense of decay. The camera continues to move forward, capturing the faint creaking of an advertisement board swaying in the wind. As the camera shifts toward the horizon, a massive abandoned skyscraper looms, its once-glorious facade now faded and worn, with dim blue light leaking from the broken elevator windows. Finally, the camera pulls back, showing the entire city in the dark of night, lifeless and abandoned, as if time has stopped here. The scene is captured in a gritty, documentary-style photography, emphasizing the desolation and decay of the city.",
+  "main_comparison/HPS/ours_00022__Complex_Plot_line00039__mHPS.mp4": "In a mystical world where the Violet Flower glowed mysteriously under the moonlight, it was said to heal any ailment. Determined to save his ill mother, a young man named Oscar embarked on a perilous journey. He crossed vast, rolling grasslands filled with wildflowers and ventured deep into towering mountains, where he discovered a hidden fairy village shrouded in mist. Inside the village, he met the fairies, who revealed that the violet was not just a flower but a rare and mystical plant that could only be found by those with pure hearts. After enduring several trials of wisdom and courage, Oscar finally discovered the glowing violet. With the flower in hand, he returned home, where he used its healing power to cure his mother. This experience taught him the true value of life and the importance of cherishing every moment. The scene captures the enchanting beauty of the night, with the glowing violet flower set against a backdrop of starry skies and ethereal fairy lights. Oscar’s journey is depicted through a mix of wide shots of the landscape and close-ups of his determined face, with smooth camera movements that convey the emotional depth of his quest.",
+  "main_comparison/MQ/base_00012__Simple_Visual_line00013__mMQ.mp4": "Slow-moving lava glowing orange as it flows over dark volcanic rock at night. Heat shimmer, dramatic contrast, and a steady close-up shot.",
+  "main_comparison/MQ/base_00061__Dynamic_Spatial_Relationship_line00047__mMQ.mp4": "A bird perched high above a lush green tree, then soars gracefully to the front of the tree. The bird has vibrant feathers and sharp talons, with a determined expression as it spreads its wings and takes flight. The tree is surrounded by a dense forest, with sunlight filtering through the leaves, creating a dappled pattern on the ground below. The background shows a mix of tall trees and undergrowth, with birdsong filling the air. The camera starts with a medium shot of the bird perched on a branch, then smoothly transitions to follow the bird as it flies to the front of the tree, capturing its elegant movement in a dynamic close-up.",
+  "main_comparison/MQ/dancegrpo_00012__Simple_Visual_line00013__mMQ.mp4": "Slow-moving lava glowing orange as it flows over dark volcanic rock at night. Heat shimmer, dramatic contrast, and a steady close-up shot.",
+  "main_comparison/MQ/dancegrpo_00061__Dynamic_Spatial_Relationship_line00047__mMQ.mp4": "A bird perched high above a lush green tree, then soars gracefully to the front of the tree. The bird has vibrant feathers and sharp talons, with a determined expression as it spreads its wings and takes flight. The tree is surrounded by a dense forest, with sunlight filtering through the leaves, creating a dappled pattern on the ground below. The background shows a mix of tall trees and undergrowth, with birdsong filling the air. The camera starts with a medium shot of the bird perched on a branch, then smoothly transitions to follow the bird as it flies to the front of the tree, capturing its elegant movement in a dynamic close-up.",
+  "main_comparison/MQ/ours_00012__Simple_Visual_line00013__mMQ.mp4": "Slow-moving lava glowing orange as it flows over dark volcanic rock at night. Heat shimmer, dramatic contrast, and a steady close-up shot.",
+  "main_comparison/MQ/ours_00061__Dynamic_Spatial_Relationship_line00047__mMQ.mp4": "A bird perched high above a lush green tree, then soars gracefully to the front of the tree. The bird has vibrant feathers and sharp talons, with a determined expression as it spreads its wings and takes flight. The tree is surrounded by a dense forest, with sunlight filtering through the leaves, creating a dappled pattern on the ground below. The background shows a mix of tall trees and undergrowth, with birdsong filling the air. The camera starts with a medium shot of the bird perched on a branch, then smoothly transitions to follow the bird as it flies to the front of the tree, capturing its elegant movement in a dynamic close-up.",
+  "main_comparison/TA/base_00009__Simple_Visual_line00010__mTA.mp4": "Pink cherry blossom petals falling slowly in a gentle breeze. Soft pastel background, shallow depth of field, and elegant slow motion.",
+  "main_comparison/TA/base_00015__Complex_Landscape_line00014__mTA.mp4": "The camera begins its journey through a dense forest shrouded in early morning mist, where golden rays of sunlight filter through the haze, casting soft beams that illuminate the damp tree trunks and low-hanging branches. Ancient pines and oaks stand tall, their branches intertwining as if they are guardians of the forest. As the camera moves forward, the ground is covered in a thick layer of fallen leaves, creating a carpet of rich brown and green hues. A few deer quietly pass through, leaping gracefully over obstacles and vanishing into the mist. The camera continues its path, revealing a small stream winding through the roots of the trees, its clear waters glistening in the morning light. A few green frogs hop along the edges of the stream, adding a touch of life to the scene. The camera then shifts upward to capture a group of small birds hopping on the treetops, chirping crisply, their sounds echoing through the tranquil forest. Finally, the camera pulls back, showing the entire forest enveloped in mist, where trees and fog merge together in a serene, mysterious atmosphere. The visuals are captured in a smooth, cinematic style with soft focus on the details of nature, emphasizing the beauty and serenity of the forest.",
+  "main_comparison/TA/dancegrpo_00009__Simple_Visual_line00010__mTA.mp4": "Pink cherry blossom petals falling slowly in a gentle breeze. Soft pastel background, shallow depth of field, and elegant slow motion.",
+  "main_comparison/TA/dancegrpo_00015__Complex_Landscape_line00014__mTA.mp4": "The camera begins its journey through a dense forest shrouded in early morning mist, where golden rays of sunlight filter through the haze, casting soft beams that illuminate the damp tree trunks and low-hanging branches. Ancient pines and oaks stand tall, their branches intertwining as if they are guardians of the forest. As the camera moves forward, the ground is covered in a thick layer of fallen leaves, creating a carpet of rich brown and green hues. A few deer quietly pass through, leaping gracefully over obstacles and vanishing into the mist. The camera continues its path, revealing a small stream winding through the roots of the trees, its clear waters glistening in the morning light. A few green frogs hop along the edges of the stream, adding a touch of life to the scene. The camera then shifts upward to capture a group of small birds hopping on the treetops, chirping crisply, their sounds echoing through the tranquil forest. Finally, the camera pulls back, showing the entire forest enveloped in mist, where trees and fog merge together in a serene, mysterious atmosphere. The visuals are captured in a smooth, cinematic style with soft focus on the details of nature, emphasizing the beauty and serenity of the forest.",
+  "main_comparison/TA/ours_00009__Simple_Visual_line00010__mTA.mp4": "Pink cherry blossom petals falling slowly in a gentle breeze. Soft pastel background, shallow depth of field, and elegant slow motion.",
+  "main_comparison/TA/ours_00015__Complex_Landscape_line00014__mTA.mp4": "The camera begins its journey through a dense forest shrouded in early morning mist, where golden rays of sunlight filter through the haze, casting soft beams that illuminate the damp tree trunks and low-hanging branches. Ancient pines and oaks stand tall, their branches intertwining as if they are guardians of the forest. As the camera moves forward, the ground is covered in a thick layer of fallen leaves, creating a carpet of rich brown and green hues. A few deer quietly pass through, leaping gracefully over obstacles and vanishing into the mist. The camera continues its path, revealing a small stream winding through the roots of the trees, its clear waters glistening in the morning light. A few green frogs hop along the edges of the stream, adding a touch of life to the scene. The camera then shifts upward to capture a group of small birds hopping on the treetops, chirping crisply, their sounds echoing through the tranquil forest. Finally, the camera pulls back, showing the entire forest enveloped in mist, where trees and fog merge together in a serene, mysterious atmosphere. The visuals are captured in a smooth, cinematic style with soft focus on the details of nature, emphasizing the beauty and serenity of the forest.",
+  "main_comparison/VQ/base_00016__Simple_Visual_line00017__mVQ.mp4": "A white lighthouse standing on a rocky cliff as waves crash far below. The lighthouse beam rotates slowly through misty evening air, with dramatic coastal lighting.",
+  "main_comparison/VQ/base_00065__Dynamic_Spatial_Relationship_line00030__mVQ.mp4": "A playful fox, with a sleek reddish-brown coat and bright orange eyes, starts on the right side of a pair of shiny black shoes. The fox's tail flicks playfully as it begins to run, bounding gracefully across the floor. As it moves, the fox's ears twitch and its nose sniffs the air curiously. The shoes are placed on a wooden floor in a cozy living room, with soft lighting casting warm shadows. The fox continues its playful run, darting to the left of the shoes, stopping briefly to sniff them before continuing its curious exploration. The camera follows the fox's movements, capturing its natural agility and the lively atmosphere of the scene. The video is filmed in a vibrant and dynamic style, with smooth transitions between shots and a focus on the fox's expressive movements.",
+  "main_comparison/VQ/dancegrpo_00016__Simple_Visual_line00017__mVQ.mp4": "A white lighthouse standing on a rocky cliff as waves crash far below. The lighthouse beam rotates slowly through misty evening air, with dramatic coastal lighting.",
+  "main_comparison/VQ/dancegrpo_00065__Dynamic_Spatial_Relationship_line00030__mVQ.mp4": "A playful fox, with a sleek reddish-brown coat and bright orange eyes, starts on the right side of a pair of shiny black shoes. The fox's tail flicks playfully as it begins to run, bounding gracefully across the floor. As it moves, the fox's ears twitch and its nose sniffs the air curiously. The shoes are placed on a wooden floor in a cozy living room, with soft lighting casting warm shadows. The fox continues its playful run, darting to the left of the shoes, stopping briefly to sniff them before continuing its curious exploration. The camera follows the fox's movements, capturing its natural agility and the lively atmosphere of the scene. The video is filmed in a vibrant and dynamic style, with smooth transitions between shots and a focus on the fox's expressive movements.",
+  "main_comparison/VQ/ours_00016__Simple_Visual_line00017__mVQ.mp4": "A white lighthouse standing on a rocky cliff as waves crash far below. The lighthouse beam rotates slowly through misty evening air, with dramatic coastal lighting.",
+  "main_comparison/VQ/ours_00065__Dynamic_Spatial_Relationship_line00030__mVQ.mp4": "A playful fox, with a sleek reddish-brown coat and bright orange eyes, starts on the right side of a pair of shiny black shoes. The fox's tail flicks playfully as it begins to run, bounding gracefully across the floor. As it moves, the fox's ears twitch and its nose sniffs the air curiously. The shoes are placed on a wooden floor in a cozy living room, with soft lighting casting warm shadows. The fox continues its playful run, darting to the left of the shoes, stopping briefly to sniff them before continuing its curious exploration. The camera follows the fox's movements, capturing its natural agility and the lively atmosphere of the scene. The video is filmed in a vibrant and dynamic style, with smooth transitions between shots and a focus on the fox's expressive movements.",
+  "main_comparison/VQMQTA/base_00012__Complex_Landscape_line00018__mVQMQTA.mp4": "The camera begins with a high-altitude view of an ancient stone bridge spanning a clear river. The stones of the bridge are weathered by time, covered with moss, giving them a greenish hue. The camera smoothly moves downward, showing the clear water flowing beneath the bridge, with stones and water plants sparkling in the sunlight. As the camera continues to move forward, a few fallen leaves drift across the surface, gently carried by the current, adding a touch of autumnal beauty. The camera then shifts to the bridge's edge, where a few playful ducklings are swimming, splashing water with their little wings, creating ripples on the calm surface. The camera captures the reflection of a large tree on one side of the bridge, with its branches swaying gently in the water, enhancing the serene atmosphere. Finally, the camera pulls back, revealing the entire scene, where the river flows serenely beneath the bridge, creating a tranquil atmosphere as if time stands still. The overall shot is captured in a soft, natural lighting style, emphasizing the peaceful and timeless quality of the moment.",
+  "main_comparison/VQMQTA/base_00018__Simple_Visual_line00019__mVQMQTA.mp4": "A vintage steam train moving slowly through a green countryside valley. White steam rises from the engine, sunlight glints on the tracks, and the camera follows from the side.",
+  "main_comparison/VQMQTA/dancegrpo_00012__Complex_Landscape_line00018__mVQMQTA.mp4": "The camera begins with a high-altitude view of an ancient stone bridge spanning a clear river. The stones of the bridge are weathered by time, covered with moss, giving them a greenish hue. The camera smoothly moves downward, showing the clear water flowing beneath the bridge, with stones and water plants sparkling in the sunlight. As the camera continues to move forward, a few fallen leaves drift across the surface, gently carried by the current, adding a touch of autumnal beauty. The camera then shifts to the bridge's edge, where a few playful ducklings are swimming, splashing water with their little wings, creating ripples on the calm surface. The camera captures the reflection of a large tree on one side of the bridge, with its branches swaying gently in the water, enhancing the serene atmosphere. Finally, the camera pulls back, revealing the entire scene, where the river flows serenely beneath the bridge, creating a tranquil atmosphere as if time stands still. The overall shot is captured in a soft, natural lighting style, emphasizing the peaceful and timeless quality of the moment.",
+  "main_comparison/VQMQTA/dancegrpo_00018__Simple_Visual_line00019__mVQMQTA.mp4": "A vintage steam train moving slowly through a green countryside valley. White steam rises from the engine, sunlight glints on the tracks, and the camera follows from the side.",
+  "main_comparison/VQMQTA/ours_00012__Complex_Landscape_line00018__mVQMQTA.mp4": "The camera begins with a high-altitude view of an ancient stone bridge spanning a clear river. The stones of the bridge are weathered by time, covered with moss, giving them a greenish hue. The camera smoothly moves downward, showing the clear water flowing beneath the bridge, with stones and water plants sparkling in the sunlight. As the camera continues to move forward, a few fallen leaves drift across the surface, gently carried by the current, adding a touch of autumnal beauty. The camera then shifts to the bridge's edge, where a few playful ducklings are swimming, splashing water with their little wings, creating ripples on the calm surface. The camera captures the reflection of a large tree on one side of the bridge, with its branches swaying gently in the water, enhancing the serene atmosphere. Finally, the camera pulls back, revealing the entire scene, where the river flows serenely beneath the bridge, creating a tranquil atmosphere as if time stands still. The overall shot is captured in a soft, natural lighting style, emphasizing the peaceful and timeless quality of the moment.",
+  "main_comparison/VQMQTA/ours_00018__Simple_Visual_line00019__mVQMQTA.mp4": "A vintage steam train moving slowly through a green countryside valley. White steam rises from the engine, sunlight glints on the tracks, and the camera follows from the side.",
+  "sana_video/HPS/base_00012__Complex_Landscape_line00018__sHPS.mp4": "The camera begins with a high-altitude view of an ancient stone bridge spanning a clear river. The stones of the bridge are weathered by time, covered with moss, giving them a greenish hue. The camera smoothly moves downward, showing the clear water flowing beneath the bridge, with stones and water plants sparkling in the sunlight. As the camera continues to move forward, a few fallen leaves drift across the surface, gently carried by the current, adding a touch of autumnal beauty. The camera then shifts to the bridge's edge, where a few playful ducklings are swimming, splashing water with their little wings, creating ripples on the calm surface. The camera captures the reflection of a large tree on one side of the bridge, with its branches swaying gently in the water, enhancing the serene atmosphere. Finally, the camera pulls back, revealing the entire scene, where the river flows serenely beneath the bridge, creating a tranquil atmosphere as if time stands still. The overall shot is captured in a soft, natural lighting style, emphasizing the peaceful and timeless quality of the moment.",
+  "sana_video/HPS/base_00019__Complex_Landscape_line00007__sHPS.mp4": "The camera begins by entering a golden autumn forest, where the leaves have turned brilliant shades of gold, orange, and deep red, shimmering in the sunlight. As the camera moves, a few leaves drift down with the wind, swirling gracefully before settling softly on the forest floor. Sunlight filters through the gaps in the trees, casting dappled spots of light that dance across the ground. The scene then shifts to an expansive field outside the forest, where ripe rice stalks sway gently in the breeze, their golden heads bowing under the weight of the grain. Wild rabbits dart between the rows, occasionally pausing to nibble on the grass. The camera continues to move, following the path of a winding stream, whose crystal-clear water reflects the vibrant colors of the surrounding landscape. Fallen leaves float gently on the surface, and a soft breeze ripples the water, creating subtle waves. The camera then moves upward, revealing a hillside where the distant mountain range is bathed in the warm light of autumn. A village can be seen nestled at the foot of the mountains, with smoke curling from the chimneys, adding a cozy and serene atmosphere to the scene.",
+  "sana_video/HPS/base_00046__Diversity_line00010__sHPS.mp4": "In a distant mountain range shrouded in mist, there is a legendary red dragon known for hatching golden eggs that bring immense wealth and fortune to the world. A young adventurer named Leon, driven by curiosity and a sense of destiny, sets out to find this mythical creature. The journey is fraught with peril, as Leon encounters treacherous terrain, fierce beasts, and cunning traps. With unwavering determination, he finally reaches the dragon’s lair, a majestic cave adorned with stalactites and glowing crystals. After a tense confrontation, Leon manages to steal the golden egg. However, upon returning to his kingdom, he discovers that his actions have caused chaos and unrest among the people. Realizing the error of his ways, Leon decides to return the egg and uses his wit and leadership to restore peace and order to the kingdom. The scene captures Leon’s journey from a determined adventurer to a wise leader, with sweeping landscapes, dramatic action sequences, and intimate moments of reflection.",
+  "sana_video/HPS/ours_00012__Complex_Landscape_line00018__sHPS.mp4": "The camera begins with a high-altitude view of an ancient stone bridge spanning a clear river. The stones of the bridge are weathered by time, covered with moss, giving them a greenish hue. The camera smoothly moves downward, showing the clear water flowing beneath the bridge, with stones and water plants sparkling in the sunlight. As the camera continues to move forward, a few fallen leaves drift across the surface, gently carried by the current, adding a touch of autumnal beauty. The camera then shifts to the bridge's edge, where a few playful ducklings are swimming, splashing water with their little wings, creating ripples on the calm surface. The camera captures the reflection of a large tree on one side of the bridge, with its branches swaying gently in the water, enhancing the serene atmosphere. Finally, the camera pulls back, revealing the entire scene, where the river flows serenely beneath the bridge, creating a tranquil atmosphere as if time stands still. The overall shot is captured in a soft, natural lighting style, emphasizing the peaceful and timeless quality of the moment.",
+  "sana_video/HPS/ours_00019__Complex_Landscape_line00007__sHPS.mp4": "The camera begins by entering a golden autumn forest, where the leaves have turned brilliant shades of gold, orange, and deep red, shimmering in the sunlight. As the camera moves, a few leaves drift down with the wind, swirling gracefully before settling softly on the forest floor. Sunlight filters through the gaps in the trees, casting dappled spots of light that dance across the ground. The scene then shifts to an expansive field outside the forest, where ripe rice stalks sway gently in the breeze, their golden heads bowing under the weight of the grain. Wild rabbits dart between the rows, occasionally pausing to nibble on the grass. The camera continues to move, following the path of a winding stream, whose crystal-clear water reflects the vibrant colors of the surrounding landscape. Fallen leaves float gently on the surface, and a soft breeze ripples the water, creating subtle waves. The camera then moves upward, revealing a hillside where the distant mountain range is bathed in the warm light of autumn. A village can be seen nestled at the foot of the mountains, with smoke curling from the chimneys, adding a cozy and serene atmosphere to the scene.",
+  "sana_video/HPS/ours_00046__Diversity_line00010__sHPS.mp4": "In a distant mountain range shrouded in mist, there is a legendary red dragon known for hatching golden eggs that bring immense wealth and fortune to the world. A young adventurer named Leon, driven by curiosity and a sense of destiny, sets out to find this mythical creature. The journey is fraught with peril, as Leon encounters treacherous terrain, fierce beasts, and cunning traps. With unwavering determination, he finally reaches the dragon’s lair, a majestic cave adorned with stalactites and glowing crystals. After a tense confrontation, Leon manages to steal the golden egg. However, upon returning to his kingdom, he discovers that his actions have caused chaos and unrest among the people. Realizing the error of his ways, Leon decides to return the egg and uses his wit and leadership to restore peace and order to the kingdom. The scene captures Leon’s journey from a determined adventurer to a wise leader, with sweeping landscapes, dramatic action sequences, and intimate moments of reflection.",
+  "sana_video/VQMQTA/base_00143__Motion_Order_Understanding_line00049__sVQMQTA.mp4": "A majestic horse stands in the well-lit stable, its muscular body gleaming under the soft, warm light. The horse then suddenly begins to chew on a pile of fresh hay, its large, expressive eyes focused intently on the task at hand. The stable is filled with the familiar scent of straw and hay, with wooden stalls and sturdy hay bales lining the walls. The camera slowly pans from the horse's broad chest down to its head as it chews, capturing the subtle movements of its jaw. The background shows faint shadows of other horses in adjacent stalls, adding depth to the scene. The stable has a rustic, wooden floor with some splinters visible, giving it an authentic feel. The lighting creates gentle highlights on the horse's coat, enhancing its beauty. Close-up shot, slowly transitioning to a medium shot.",
+  "sana_video/VQMQTA/base_00153__Motion_Rationality_line00035__sVQMQTA.mp4": "A person, likely a young adult with a casual yet determined expression, is walking up a set of stairs. They are wearing comfortable jeans and a hoodie, with their hands in their pockets. Each step is deliberate and steady, showcasing their focus and determination. The staircase is well-lit, with modern, sleek banisters and a carpeted surface. The background shows a hallway with closed doors on either side, hinting at various rooms. The scene is captured in a smooth, cinematic style with soft shadows and natural lighting. Close-up to medium shot, following the person as they ascend the stairs.",
+  "sana_video/VQMQTA/base_00171__Thermotics_line00020__sVQMQTA.mp4": "A time-lapse video captures the fascinating transformation as water vapor in a humid environment gradually condenses upon coming into contact with a cold glass surface at 20°C. The camera starts with a wide shot of the glass surface placed in a controlled environment with high humidity. As the temperature drops to 20°C, tiny droplets begin to form on the glass, starting from the edges and slowly spreading across the surface. The video then zooms in, showing the droplets coalescing into larger beads, rolling down the glass, and eventually forming a thin layer of condensation. The lighting is soft and diffused, emphasizing the intricate patterns formed by the condensation. The camera angle changes from a low angle to a side view, capturing the dynamic process from multiple perspectives. The video ends with a close-up of the fully covered glass surface, showcasing the beautiful and continuous transformation. The overall aesthetic is clean and scientific, with a smooth and fluid motion, enhancing the viewer's understanding of the condensation process.",
+  "sana_video/VQMQTA/ours_00143__Motion_Order_Understanding_line00049__sVQMQTA.mp4": "A majestic horse stands in the well-lit stable, its muscular body gleaming under the soft, warm light. The horse then suddenly begins to chew on a pile of fresh hay, its large, expressive eyes focused intently on the task at hand. The stable is filled with the familiar scent of straw and hay, with wooden stalls and sturdy hay bales lining the walls. The camera slowly pans from the horse's broad chest down to its head as it chews, capturing the subtle movements of its jaw. The background shows faint shadows of other horses in adjacent stalls, adding depth to the scene. The stable has a rustic, wooden floor with some splinters visible, giving it an authentic feel. The lighting creates gentle highlights on the horse's coat, enhancing its beauty. Close-up shot, slowly transitioning to a medium shot.",
+  "sana_video/VQMQTA/ours_00153__Motion_Rationality_line00035__sVQMQTA.mp4": "A person, likely a young adult with a casual yet determined expression, is walking up a set of stairs. They are wearing comfortable jeans and a hoodie, with their hands in their pockets. Each step is deliberate and steady, showcasing their focus and determination. The staircase is well-lit, with modern, sleek banisters and a carpeted surface. The background shows a hallway with closed doors on either side, hinting at various rooms. The scene is captured in a smooth, cinematic style with soft shadows and natural lighting. Close-up to medium shot, following the person as they ascend the stairs.",
+  "sana_video/VQMQTA/ours_00171__Thermotics_line00020__sVQMQTA.mp4": "A time-lapse video captures the fascinating transformation as water vapor in a humid environment gradually condenses upon coming into contact with a cold glass surface at 20°C. The camera starts with a wide shot of the glass surface placed in a controlled environment with high humidity. As the temperature drops to 20°C, tiny droplets begin to form on the glass, starting from the edges and slowly spreading across the surface. The video then zooms in, showing the droplets coalescing into larger beads, rolling down the glass, and eventually forming a thin layer of condensation. The lighting is soft and diffused, emphasizing the intricate patterns formed by the condensation. The camera angle changes from a low angle to a side view, capturing the dynamic process from multiple perspectives. The video ends with a close-up of the fully covered glass surface, showcasing the beautiful and continuous transformation. The overall aesthetic is clean and scientific, with a smooth and fluid motion, enhancing the viewer's understanding of the condensation process."
+}</script>
+
+  <script>
+    // ===== Configuration =====
+    const SECTIONS = {
+      main_comparison: {
+        label: 'Main Results',
+        description: 'Primary side-by-side comparisons against Wan2.1 and DanceGRPO baselines.',
+        type: 'triplet'
+      },
+      sana_video: {
+        label: 'SANA-Video',
+        description: 'Pairwise comparisons for the Sana-Video Backbone.',
+        type: 'pair'
+      },
+      additional_comparisons: {
+        label: 'Additional Comparisons',
+        description: 'Supplementary results across the same reward configurations.',
+        type: 'triplet'
+      }
+    };
+    const SECTION_ORDER = ['main_comparison', 'additional_comparisons', 'sana_video'];
+
+    const SUBCATEGORY_LABELS = {
+      VQ: 'VQ', MQ: 'MQ', TA: 'TA',
+      VQMQTA: 'VQ+MQ+TA',
+      HPS: 'HPS+CLIP'
+    };
+    const SUBCATEGORY_ORDER = ['VQ', 'MQ', 'TA', 'VQMQTA', 'HPS'];
+
+    const VARIANT_LABELS_TRIPLET = { base: 'Wan2.1', dancegrpo: 'DanceGRPO', ours: 'Ours' };
+    const VARIANT_LABELS_PAIR    = { base: 'SANA-Video',   ours: 'Ours' };
+
+    const VARIANT_ORDER_TRIPLET = ['base', 'dancegrpo', 'ours'];
+    const VARIANT_ORDER_PAIR    = ['base', 'ours'];
+
+    // ===== Parsing =====
+    function parseFilename(path) {
+      const parts = path.split('/');
+      if (parts.length < 3) return null;
+      const [section, subcategory, filename] = parts;
+
+      let variant;
+      if (filename.startsWith('base_')) variant = 'base';
+      else if (filename.startsWith('dancegrpo_')) variant = 'dancegrpo';
+      else if (filename.startsWith('ours_')) variant = 'ours';
+      else return null;
+
+      const m = filename.match(/_(\d{5})__([A-Za-z_]+?)_line/);
+      if (!m) return null;
+
+      return {
+        section, subcategory, variant,
+        index: m[1],
+        category: m[2].replace(/_/g, ' '),
+        path
+      };
+    }
+
+    function organizeData(data) {
+      const result = {};
+      let count = 0;
+      for (const [path, prompt] of Object.entries(data)) {
+        const p = parseFilename(path);
+        if (!p) continue;
+        result[p.section] = result[p.section] || {};
+        result[p.section][p.subcategory] = result[p.section][p.subcategory] || {};
+        if (!result[p.section][p.subcategory][p.index]) {
+          result[p.section][p.subcategory][p.index] = {
+            prompt, category: p.category, videos: {}
+          };
+          count++;
+        }
+        result[p.section][p.subcategory][p.index].videos[p.variant] = path;
+      }
+      return { organized: result, total: count };
+    }
+
+    // ===== Helpers =====
+    function encodePath(path) {
+      return path.split('/').map(encodeURIComponent).join('/');
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function sectionId(section) { return `s-${section}`; }
+    function rewardId(section, sub) { return `s-${section}-${sub}`; }
+
+    // ===== Renderers =====
+    function renderTOC(organized) {
+      const body = document.getElementById('tocBody');
+      body.innerHTML = SECTION_ORDER.map((key, i) => {
+        const info = SECTIONS[key];
+        const subs = SUBCATEGORY_ORDER.filter(sc => organized[key] && organized[key][sc]);
+        return `
+          <div class="toc-row">
+            <a href="#${sectionId(key)}" class="toc-section-link">
+              <span class="toc-num">${String(i + 1).padStart(2, '0')} / ${SECTION_ORDER.length}</span>
+              <span class="toc-name">${escapeHtml(info.label)}</span>
+            </a>
+            <div class="toc-chips">
+              ${subs.map(sc => `<a href="#${rewardId(key, sc)}" class="toc-chip">${escapeHtml(SUBCATEGORY_LABELS[sc])}</a>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderComparisonCard(item, idx, displayIndex, section, sub) {
+      const sectionInfo = SECTIONS[section];
+      const isPair = sectionInfo.type === 'pair';
+      const labels = isPair ? VARIANT_LABELS_PAIR : VARIANT_LABELS_TRIPLET;
+      const variants = isPair ? VARIANT_ORDER_PAIR : VARIANT_ORDER_TRIPLET;
+
+      const promptId = `prompt-${section}-${sub}-${idx}`;
+      const isLong = item.prompt.length > 280;
+
+      const videoCells = variants.map(v => {
+        const path = item.videos[v];
+        if (!path) {
+          return `
+            <div class="video-cell ${v}">
+              <div class="video-label"><span class="marker"></span>${escapeHtml(labels[v])}</div>
+              <div class="video-missing">missing</div>
+            </div>`;
+        }
+        return `
+          <div class="video-cell ${v}">
+            <div class="video-label"><span class="marker"></span>${escapeHtml(labels[v])}</div>
+            <video data-src="${encodePath(path)}" preload="none" loop muted playsinline controls></video>
+          </div>`;
+      }).join('');
+
+      return `
+        <article class="comparison-card">
+          <div class="comparison-meta">
+            
+            <span class="category-tag">${escapeHtml(item.category)}</span>
+            
+          </div>
+          <div class="prompt">
+            <div id="${promptId}" class="prompt-text${isLong ? ' collapsed' : ''}">${escapeHtml(item.prompt)}</div>
+            ${isLong ? `<button class="prompt-toggle" data-target="${promptId}">Show full prompt →</button>` : ''}
+          </div>
+          <div class="video-grid${isPair ? ' pair' : ''}">${videoCells}</div>
+        </article>`;
+    }
+
+    function renderAllContent(organized) {
+      const content = document.getElementById('content');
+      let html = '';
+
+      SECTION_ORDER.forEach((sectionKey, i) => {
+        const sectionData = organized[sectionKey] || {};
+        const info = SECTIONS[sectionKey];
+        const availableSubs = SUBCATEGORY_ORDER.filter(sc => sectionData[sc]);
+        if (availableSubs.length === 0) return;
+
+        // Section banner
+        html += `
+          <section class="section-banner" id="${sectionId(sectionKey)}">
+            <div class="banner-frame">
+              <div class="banner-meta">Section ${String(i + 1).padStart(2, '0')} / ${SECTION_ORDER.length}</div>
+              <h2 class="banner-title">${escapeHtml(info.label)}</h2>
+              <p class="banner-desc">${escapeHtml(info.description)}</p>
+            </div>
+          </section>`;
+
+        // Reward subsections
+        availableSubs.forEach(sub => {
+          const subData = sectionData[sub];
+          const sortedIndices = Object.keys(subData).sort();
+
+          html += `
+            <div class="reward-header" id="${rewardId(sectionKey, sub)}">
+              <div class="reward-frame">
+                <div class="reward-stripe"></div>
+                <div class="reward-text">
+                  <span class="reward-eyebrow">Reward</span>
+                  <span class="reward-name">${escapeHtml(SUBCATEGORY_LABELS[sub])}</span>
+                </div>
+                
+              </div>
+            </div>
+            <div class="cards-wrap">
+              ${sortedIndices.map((idx, j) => renderComparisonCard(subData[idx], idx, j + 1, sectionKey, sub)).join('')}
+            </div>`;
+        });
+      });
+
+      content.innerHTML = html;
+
+      // Wire prompt toggles
+      content.querySelectorAll('.prompt-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.target);
+          const nowCollapsed = target.classList.toggle('collapsed');
+          btn.textContent = nowCollapsed ? 'Show full prompt →' : '← Show less';
+        });
+      });
+    }
+
+    // ===== Video autoplay (lazy load + play when in viewport) =====
+    function setupVideoObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            // Lazy-load source on first intersection
+            if (!video.src && video.dataset.src) {
+              video.src = video.dataset.src;
+            }
+            const p = video.play();
+            if (p && p.catch) p.catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { rootMargin: '400px 0px', threshold: 0 });
+
+      document.querySelectorAll('video[data-src]').forEach(v => observer.observe(v));
+    }
+
+    // ===== Back to top =====
+    function setupBackToTop() {
+      const btn = document.getElementById('backToTop');
+      btn.addEventListener('click', () => {
+        document.getElementById('tocAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      const onScroll = () => {
+        if (window.scrollY > 600) btn.classList.add('visible');
+        else btn.classList.remove('visible');
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    // ===== Boot =====
+    function init() {
+      try {
+        const raw = document.getElementById('keyData').textContent;
+        const data = JSON.parse(raw);
+        const { organized, total } = organizeData(data);
+
+        renderTOC(organized);
+        renderAllContent(organized);
+
+        setupVideoObserver();
+        setupBackToTop();
+      } catch (err) {
+        document.getElementById('content').innerHTML = `
+          <div class="error">
+            <strong>Could not parse the embedded video manifest.</strong><br><br>
+            ${escapeHtml(err.message)}
+          </div>`;
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

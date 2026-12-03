@@ -1,78 +1,17 @@
-window.HELP_IMPROVE_VIDEOJS = false;
-
-var INTERP_BASE = "./static/interpolation/stacked";
-var NUM_INTERP_FRAMES = 240;
-
-var interp_images = [];
-function preloadInterpolationImages() {
-  for (var i = 0; i < NUM_INTERP_FRAMES; i++) {
-    var path = INTERP_BASE + '/' + String(i).padStart(6, '0') + '.jpg';
-    interp_images[i] = new Image();
-    interp_images[i].src = path;
-  }
-}
-
-function setInterpolationImage(i) {
-  var image = interp_images[i];
-  image.ondragstart = function() { return false; };
-  image.oncontextmenu = function() { return false; };
-  $('#interpolation-image-wrapper').empty().append(image);
-}
-
-
-$(document).ready(function() {
-    // Check for click events on the navbar burger icon
-    $(".navbar-burger").click(function() {
-      // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
-      $(".navbar-burger").toggleClass("is-active");
-      $(".navbar-menu").toggleClass("is-active");
-
-    });
-
-    var options = {
-			slidesToScroll: 1,
-			slidesToShow: 3,
-			loop: true,
-			infinite: true,
-			autoplay: true,
-			autoplaySpeed: 3000,
-    }
-
-		// Initialize all div with carousel class
-    var carousels = bulmaCarousel.attach('.carousel', options);
-
-    // Loop on each carousel initialized
-    for(var i = 0; i < carousels.length; i++) {
-    	// Add listener to  event
-    	carousels[i].on('before:show', state => {
-    		console.log(state);
-    	});
-    }
-
-    // Access to bulmaCarousel instance of an element
-    var element = document.querySelector('#my-element');
-    if (element && element.bulmaCarousel) {
-    	// bulmaCarousel instance is available as element.bulmaCarousel
-    	element.bulmaCarousel.on('before-show', function(state) {
-    		console.log(state);
-    	});
-    }
-
-    /*var player = document.getElementById('interpolation-video');
-    player.addEventListener('loadedmetadata', function() {
-      $('#interpolation-slider').on('input', function(event) {
-        console.log(this.value, player.duration);
-        player.currentTime = player.duration / 100 * this.value;
-      })
-    }, false);*/
-    preloadInterpolationImages();
-
-    $('#interpolation-slider').on('input', function(event) {
-      setInterpolationImage(this.value);
-    });
-    setInterpolationImage(0);
-    $('#interpolation-slider').prop('max', NUM_INTERP_FRAMES - 1);
-
-    bulmaSlider.attach();
-
-})
+'use strict';
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.pending-link').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+ const track=document.getElementById('teaser-track'), slides=[...track.children], dots=document.getElementById('teaser-dots'), toggle=document.getElementById('carousel-toggle');
+ let current=0, paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches, visible=true, interacting=false;
+ const play=v=>{if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(()=>{});};
+ const update=()=>{slides.forEach((s,i)=>s.querySelectorAll('video').forEach(v=>{if(i===current&&visible&&!document.hidden)play(v);else v.pause();}));[...dots.children].forEach((d,i)=>{d.classList.toggle('active',i===current);d.setAttribute('aria-current',i===current?'true':'false');});};
+ const go=i=>{current=(i+slides.length)%slides.length;track.scrollTo({left:slides[current].offsetLeft-track.offsetLeft,behavior:'smooth'});update();};
+ slides.forEach((s,i)=>{const b=document.createElement('button');b.className='carousel-dot';b.setAttribute('aria-label',`Show comparison ${i+1}`);b.addEventListener('click',()=>go(i));dots.append(b);});
+ document.querySelector('.carousel-arrow.prev').addEventListener('click',()=>go(current-1));document.querySelector('.carousel-arrow.next').addEventListener('click',()=>go(current+1));
+ const toggleLabel=()=>{toggle.textContent=paused?'Play slideshow':'Pause slideshow';toggle.setAttribute('aria-pressed',String(paused));};toggleLabel();toggle.addEventListener('click',()=>{paused=!paused;toggleLabel();});
+ let scrollTimer;track.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{current=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/track.clientWidth)));update();},120);},{passive:true});
+ const shell=document.querySelector('.teaser-shell');shell.addEventListener('mouseenter',()=>interacting=true);shell.addEventListener('mouseleave',()=>interacting=false);
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;update();},{threshold:.2}).observe(track);
+ setInterval(()=>{if(!paused&&!interacting&&visible&&!document.hidden)go(current+1);},6500);document.addEventListener('visibilitychange',update);update();
+ const observer=new IntersectionObserver(es=>es.forEach(({target,isIntersecting})=>{if(isIntersecting)play(target);else target.pause();}),{threshold:.15});document.querySelectorAll('.comparison:not(.teaser-card) video').forEach(v=>observer.observe(v));
+});
